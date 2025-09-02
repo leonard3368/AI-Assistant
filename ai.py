@@ -7,8 +7,10 @@ from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import START, MessagesState, StateGraph
 
 import yaml
+from dotenv import dotenv_values
+model_name = dotenv_values(".env")['MODEL_NAME']
 
-llm = ChatOllama(model="zephyr:7b", validate_model_on_init=True)
+llm = ChatOllama(model=model_name, validate_model_on_init=True)
 
 with open("prompt.yaml", "r") as prompt_file:
    prompts = yaml.safe_load(prompt_file)
@@ -38,6 +40,9 @@ workflow.add_node("model", call_model)
 # Add memory
 memory = MemorySaver()
 app = workflow.compile(checkpointer=memory)
+
+
+
 
 async def langchainChat(query): 
   print('Generating response...')

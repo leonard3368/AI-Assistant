@@ -1,6 +1,7 @@
 import discord
 from ai import langchainChat
 from dotenv import dotenv_values
+import sys
 
 intents = discord.Intents.default()
 intents.message_content = True
@@ -20,7 +21,12 @@ async def on_message(message):
 
     if (message.channel.name == 'bot-assistant'):
         response = await langchainChat(message.content)
-        await message.channel.send(response)
+        try:
+            await message.channel.send(response)
+        except BaseException as e:
+            ex_value = sys.exc_info()
+            print(f'{ex_value}')
+            
     # await message.channel.send('Hello!')
 
 def main():
